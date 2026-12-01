@@ -62,6 +62,7 @@ export interface StudyPack {
 
 export interface CatalogEntry extends PackMeta {
   url: string;
+  downloadMode?: 'direct';
   size: number;
   sha256: string;
   cardCount: number;

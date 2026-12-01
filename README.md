@@ -18,9 +18,8 @@ npm run dev
 npm run build
 ```
 
-The production site is written to `dist`. Relative asset URLs support both a
-domain root and project subpaths. GitHub Pages can be enabled later if public
-hosting is wanted.
+The production site is written to `dist`. Pushes to `main` build and deploy it
+through GitHub Pages at https://sjosidan.github.io/quizready-packs/.
 
 ## Pack Studio
 
@@ -38,7 +37,9 @@ Anki as text. Review card content and redistribution rights before publishing.
 
 ## Publish a curated pack
 
-Use the app repository's `tools/publish_pack.py` command, or add the validated
-`.quizpack` to `public/packs/` and update `public/catalog.json` with its metadata,
-size, and SHA-256. Public multi-user uploads need a separate authenticated,
-moderated backend.
+For a small JSON study pack, use the app repository's `tools/publish_pack.py`
+command, or add the validated `.quizpack` to `public/packs/` and update
+`public/catalog.json`. The full neutral library is a ZIP content pack released
+as a GitHub Release asset; mark it with `"downloadMode": "direct"` in the
+catalog. Record its size and SHA-256 in the catalog after archive verification.
+Public multi-user uploads need a separate authenticated, moderated backend.

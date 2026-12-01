@@ -124,10 +124,15 @@ async function downloadText(text: string, filename: string): Promise<void> {
 
 async function downloadEntry(entry: CatalogEntry, button: HTMLButtonElement): Promise<void> {
   button.disabled = true;
-  button.textContent = 'Checking…';
+  button.textContent = entry.downloadMode === 'direct' ? 'Starting…' : 'Checking…';
   try {
     if (entry.document) {
       await downloadText(serializePack(entry.document), `${entry.id}.quizpack`);
+    } else if (entry.downloadMode === 'direct') {
+      const anchor = document.createElement('a');
+      anchor.href = entry.url;
+      anchor.rel = 'noopener';
+      anchor.click();
     } else {
       const response = await fetch(entry.url);
       if (!response.ok) throw new Error('The pack could not be downloaded.');
@@ -136,7 +141,7 @@ async function downloadEntry(entry: CatalogEntry, button: HTMLButtonElement): Pr
       if (entry.sha256 && await sha256(text) !== entry.sha256) throw new Error('The pack checksum does not match the catalog.');
       await downloadText(text, `${entry.id}.quizpack`);
     }
-    button.textContent = 'Downloaded';
+    button.textContent = entry.downloadMode === 'direct' ? 'Download started' : 'Downloaded';
   } catch (error) {
     button.textContent = 'Try again';
     status($('#catalog-status'), error instanceof Error ? error.message : 'Download failed.', true);
