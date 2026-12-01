@@ -1,7 +1,7 @@
 {
   "kind": "quizready-pack-catalog",
   "formatVersion": 1,
-  "updated": "2026-12-01T00:00:00Z",
+  "updated": "2026-12-01T15:18:41Z",
   "packs": [
     {
       "id": "curious-world",
@@ -27,9 +27,9 @@
     {
       "id": "quizready-general",
       "title": "QuizReady General Knowledge Library",
-      "description": "Neutral general knowledge drills with illustrated everyday rounds, richer answer explanations, study guides, and 582 curated list quizzes. Download once for offline use.",
+      "description": "General knowledge drills with a front image on every card, answer explanations, study guides, and 582 curated list quizzes. Download once for offline use.",
       "author": "QuizReady",
-      "version": 6,
+      "version": 7,
       "language": "en",
       "tags": [
         "general-knowledge",
@@ -38,11 +38,11 @@
       ],
       "license": "All rights reserved",
       "minAppVersion": 1,
-      "updated": "2026-12-01T00:00:00Z",
-      "url": "https://github.com/sjosidan/quizready-packs/releases/download/content-v6/quizready-general-v6.quizpack",
+      "updated": "2026-12-01T15:18:41Z",
+      "url": "https://github.com/sjosidan/quizready-packs/releases/download/content-v7/quizready-general-v7.quizpack",
       "downloadMode": "direct",
-      "size": 661959712,
-      "sha256": "b5f7af73dd53b38386e14a52dd89762229d1a52de6324b9f5eb4e0b54923e4d4",
+      "size": 666999311,
+      "sha256": "5bacb20d4d8b5cf86f35bb4fce9b6ed665e6bc7453c8bcf8434fd423640077e8",
       "cardCount": 10755,
       "chapterCount": 219
     }
