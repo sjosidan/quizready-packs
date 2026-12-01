@@ -29,7 +29,7 @@
       "title": "QuizReady General Knowledge Library",
       "description": "Neutral general knowledge drills with richer answer explanations, study guides, and 571 curated list quizzes. Download once for offline use.",
       "author": "QuizReady",
-      "version": 4,
+      "version": 5,
       "language": "en",
       "tags": [
         "general-knowledge",
@@ -39,10 +39,10 @@
       "license": "All rights reserved",
       "minAppVersion": 1,
       "updated": "2026-12-01T00:00:00Z",
-      "url": "https://github.com/sjosidan/quizready-packs/releases/download/content-v4/quizready-general-v4.quizpack",
+      "url": "https://github.com/sjosidan/quizready-packs/releases/download/content-v5/quizready-general-v5.quizpack",
       "downloadMode": "direct",
-      "size": 654028825,
-      "sha256": "87fa3ccb0f40c4ee2ccb624cb75f18695bfcafb29ee0f89dc31c88d7d08cab3b",
+      "size": 654068906,
+      "sha256": "08786ecb822e40411eba3fc331d31eed8126d44649c463300607f325941718c6",
       "cardCount": 10738,
       "chapterCount": 219
     }
