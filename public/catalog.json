@@ -1,7 +1,7 @@
 {
   "kind": "quizready-pack-catalog",
   "formatVersion": 1,
-  "updated": "2026-12-01T21:06:10Z",
+  "updated": "2026-12-02T10:59:08Z",
   "packs": [
     {
       "id": "curious-world",
@@ -27,9 +27,9 @@
     {
       "id": "quizready-general",
       "title": "QuizReady General Knowledge Library",
-      "description": "Offline general knowledge drills with a front image on every card, including 1,000 movie picture drills. Includes answer explanations, study guides, and 582 list quizzes in a compact download.",
+      "description": "Illustrated offline general knowledge with expanded Music, History, Food & Drink, Words & Language, and Everyday Life. Includes reorganized screen drills, study guides, and 612 complete-list quizzes.",
       "author": "QuizReady",
-      "version": 10,
+      "version": 12,
       "language": "en",
       "tags": [
         "general-knowledge",
@@ -38,12 +38,12 @@
       ],
       "license": "All rights reserved",
       "minAppVersion": 1,
-      "updated": "2026-12-01T21:06:10Z",
-      "url": "https://github.com/sjosidan/quizready-packs/releases/download/content-v10/quizready-general-v10-flags-fixed.quizpack",
+      "updated": "2026-12-02T10:59:08Z",
+      "url": "https://github.com/sjosidan/quizready-packs/releases/download/content-v12/quizready-general-v12.quizpack",
       "downloadMode": "direct",
-      "size": 454368169,
-      "sha256": "92406ed7d6e506b721d809520c8a7a381f7443de302cba3b7e79156f917a0a71",
-      "cardCount": 11755,
+      "size": 621691764,
+      "sha256": "af5dbfe61f6c31bc1b365dc13ae4cdcfd418f02a24da74b501662d1c860bb3a3",
+      "cardCount": 16037,
       "chapterCount": 219
     }
   ]
