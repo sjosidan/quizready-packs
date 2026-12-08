@@ -1,7 +1,7 @@
 {
   "kind": "quizready-pack-catalog",
   "formatVersion": 1,
-  "updated": "2026-12-05T10:20:55Z",
+  "updated": "2026-12-08T20:14:50Z",
   "packs": [
     {
       "id": "curious-world",
@@ -27,9 +27,9 @@
     {
       "id": "quizready-general",
       "title": "QuizReady General Knowledge Library",
-      "description": "Illustrated offline general knowledge with map and satellite clues, study guides, and 612 complete-list quizzes. Includes corrected population, geography and ranking quizzes.",
+      "description": "Illustrated offline general knowledge with 205 new visual drills across 11 sets, plus study guides and 612 complete-list quizzes.",
       "author": "QuizReady",
-      "version": 15,
+      "version": 16,
       "language": "en",
       "tags": [
         "general-knowledge",
@@ -38,12 +38,12 @@
       ],
       "license": "All rights reserved",
       "minAppVersion": 1,
-      "updated": "2026-12-05T10:20:55Z",
-      "url": "https://github.com/sjosidan/quizready-packs/releases/download/content-v15/quizready-general-v15.quizpack",
+      "updated": "2026-12-08T20:14:50Z",
+      "url": "https://github.com/sjosidan/quizready-packs/releases/download/content-v16/quizready-general-v16.quizpack",
       "downloadMode": "direct",
-      "size": 632366188,
-      "sha256": "4b8d47dc9a129b7cd7cc689c697a26df8bcdef60a5ba053a76af7ca2e108f19a",
-      "cardCount": 16839,
+      "size": 658638791,
+      "sha256": "18d38f5ed47a36ff02f61e18b6f1deb8a1f0393c46b90b7b7688282622f8e296",
+      "cardCount": 17482,
       "chapterCount": 219
     }
   ]
