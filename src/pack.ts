@@ -1,4 +1,4 @@
-import { PackCard, StudyPack, cardCount, chapterCount, slug, validatePack } from './types';
+import { PackCard, StudyPack, cardCount, slug, validatePack } from './types';
 
 export function emptyPack(): StudyPack {
   const now = new Date().toISOString();
@@ -11,7 +11,7 @@ export function emptyPack(): StudyPack {
     },
     topic: { id: 'pack-my-pack', title: '', icon: '📚', color: '#FFB800', tags: [] },
     sets: [{ id: 'my-pack:drills', title: 'Drills', cards: [], tags: [] }],
-    notes: [], media: {},
+    media: {},
   };
 }
 
@@ -96,5 +96,5 @@ export async function checksumPack(document: StudyPack): Promise<{ text: string;
 }
 
 export function packStats(document: StudyPack): string {
-  return `${cardCount(document)} cards · ${chapterCount(document)} study chapters · ${Object.keys(document.media).length} media files`;
+  return `${cardCount(document)} cards · ${Object.keys(document.media).length} media files`;
 }

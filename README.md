@@ -28,7 +28,7 @@ through GitHub Pages at https://sjosidan.github.io/quizready-packs/.
 - Converts basic, cloze, and template-generated cards with embedded images and
   pronunciation audio. Scheduling, video, LaTeX, and notetype-specific
   interactive layouts are not preserved.
-- Creates manual cards and an optional study chapter.
+- Creates manual cards with optional answer explanations.
 - Saves My packs in browser local storage and downloads validated `.quizpack` JSON.
 - Does not upload deck contents to a server.
 

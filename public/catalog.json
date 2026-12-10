@@ -1,14 +1,14 @@
 {
   "kind": "quizready-pack-catalog",
   "formatVersion": 1,
-  "updated": "2026-12-08T20:14:50Z",
+  "updated": "2026-12-10T15:51:36Z",
   "packs": [
     {
       "id": "curious-world",
       "title": "Curious World Starter",
-      "description": "A small original mix of geography, science, and everyday knowledge. Includes two short study chapters and eight drills.",
+      "description": "Eight drills on geography, science, and everyday knowledge.",
       "author": "QuizReady",
-      "version": 1,
+      "version": 2,
       "language": "en",
       "tags": [
         "starter",
@@ -17,19 +17,19 @@
       ],
       "license": "CC0-1.0",
       "minAppVersion": 1,
-      "updated": "2026-11-07T00:00:00Z",
+      "updated": "2026-12-10T15:51:36Z",
       "url": "packs/curious-world.quizpack",
-      "size": 3766,
-      "sha256": "19ab20debc3bfeba743e96969f98cb4d719865686e24f1d4345e0eebac84daad",
+      "size": 2807,
+      "sha256": "501fd1793c0783faf6634131e02c9d1279a1b0c1f244c8471d1f7f31c65c412a",
       "cardCount": 8,
-      "chapterCount": 2
+      "chapterCount": 0
     },
     {
       "id": "quizready-general",
       "title": "QuizReady General Knowledge Library",
-      "description": "Illustrated offline general knowledge with 205 new visual drills across 11 sets, plus study guides and 612 complete-list quizzes.",
+      "description": "Illustrated offline general knowledge with 17,482 drill cards and 612 list quizzes.",
       "author": "QuizReady",
-      "version": 16,
+      "version": 17,
       "language": "en",
       "tags": [
         "general-knowledge",
@@ -38,13 +38,13 @@
       ],
       "license": "All rights reserved",
       "minAppVersion": 1,
-      "updated": "2026-12-08T20:14:50Z",
-      "url": "https://github.com/sjosidan/quizready-packs/releases/download/content-v16/quizready-general-v16.quizpack",
+      "updated": "2026-12-10T15:51:36Z",
+      "url": "https://github.com/sjosidan/quizready-packs/releases/download/content-v17/quizready-general-v17.quizpack",
       "downloadMode": "direct",
-      "size": 658638791,
-      "sha256": "18d38f5ed47a36ff02f61e18b6f1deb8a1f0393c46b90b7b7688282622f8e296",
+      "size": 657901622,
+      "sha256": "1a36463a81ca69cf16fc98d542683b01a11b555da6001f2e12c5399f0da41abd",
       "cardCount": 17482,
-      "chapterCount": 219
+      "chapterCount": 0
     }
   ]
 }

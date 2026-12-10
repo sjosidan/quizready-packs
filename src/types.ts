@@ -17,6 +17,7 @@ export interface PackCard {
   a: string;
   accept?: string;
   hint?: string;
+  explanation?: string;
   tags?: string[];
   img?: string;
   imgReveal?: string;
@@ -29,18 +30,6 @@ export interface PackSet {
   title: string;
   tags?: string[];
   cards: PackCard[];
-}
-
-export interface PackChapter {
-  id: string;
-  title: string;
-  text: string;
-}
-
-export interface PackNote {
-  id: string;
-  title: string;
-  chapters: PackChapter[];
 }
 
 export interface StudyPack {
@@ -56,7 +45,7 @@ export interface StudyPack {
     art?: string;
   };
   sets: PackSet[];
-  notes: PackNote[];
+
   media: Record<string, string>;
 }
 
@@ -66,7 +55,7 @@ export interface CatalogEntry extends PackMeta {
   size: number;
   sha256: string;
   cardCount: number;
-  chapterCount: number;
+
   local?: boolean;
   document?: StudyPack;
 }
@@ -86,9 +75,6 @@ export function cardCount(document: StudyPack): number {
   return document.sets.reduce((total, set) => total + set.cards.length, 0);
 }
 
-export function chapterCount(document: StudyPack): number {
-  return document.notes.reduce((total, note) => total + note.chapters.length, 0);
-}
 
 export function validatePack(value: unknown): StudyPack {
   if (!value || typeof value !== 'object') throw new Error('This file is not a QuizReady pack.');
@@ -114,7 +100,7 @@ export function validatePack(value: unknown): StudyPack {
       ids.add(card.id);
     }
   }
-  document.notes = Array.isArray(document.notes) ? document.notes : [];
+  Reflect.deleteProperty(document, 'notes');
   document.media = document.media && typeof document.media === 'object' ? document.media : {};
   for (const name of Object.keys(document.media)) {
     if (name.startsWith('/') || name.split('/').includes('..')) throw new Error(`Unsafe media path: ${name}`);

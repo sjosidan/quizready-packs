@@ -1,7 +1,7 @@
 import './style.css';
 import { importAnki } from './anki';
 import { downloadPack, emptyPack, importDelimited, packStats, preparePack, serializePack } from './pack';
-import { Catalog, CatalogEntry, PackCard, StudyPack, bytesLabel, cardCount, chapterCount, sha256, validatePack } from './types';
+import { Catalog, CatalogEntry, PackCard, StudyPack, bytesLabel, cardCount, sha256, validatePack } from './types';
 
 const $ = <T extends HTMLElement = HTMLElement>(selector: string): T => document.querySelector<T>(selector)!;
 const packDialog = document.querySelector<HTMLDialogElement>('#pack-dialog')!;
@@ -44,26 +44,6 @@ function fillMetadata(): void {
   $<HTMLInputElement>('#meta-language').value = draft.pack.language;
   $<HTMLSelectElement>('#meta-license').value = draft.pack.license;
   $<HTMLInputElement>('#meta-tags').value = draft.pack.tags.join(', ');
-  const note = draft.notes[0]?.chapters[0];
-  $<HTMLInputElement>('#note-title').value = note?.title ?? '';
-  $<HTMLTextAreaElement>('#note-text').value = note?.text ?? '';
-}
-
-function syncChapter(): void {
-  const title = $<HTMLInputElement>('#note-title').value.trim();
-  const text = $<HTMLTextAreaElement>('#note-text').value.trim();
-  if (!title && !text) {
-    draft.notes = [];
-    return;
-  }
-  draft.notes = [{
-    id: draft.notes[0]?.id ?? `${draft.pack.id}:note:guide`,
-    title: draft.notes[0]?.title ?? `${draft.pack.title || 'Pack'} guide`,
-    chapters: [{
-      id: draft.notes[0]?.chapters[0]?.id ?? `${draft.pack.id}:chapter:guide`,
-      title: title || 'Study guide', text,
-    }],
-  }];
 }
 
 function renderDraft(): void {
@@ -100,7 +80,7 @@ function renderCatalog(): void {
   const grid = $('#pack-grid');
   grid.innerHTML = entries.map((entry) => {
     const icon = entry.document?.topic.icon ?? (entry.tags.includes('science') ? '⚗' : entry.tags.includes('geography') ? '◎' : 'Q');
-    return `<article class="pack-card"><div class="pack-art"><span class="pack-icon">${escapeHtml(icon)}</span><span class="pack-version ${entry.local ? 'local-badge' : ''}">${entry.local ? 'MY PACK' : `VERSION ${entry.version}`}</span></div><div class="pack-body"><div class="pack-tags">${entry.tags.slice(0, 3).map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div><h3>${escapeHtml(entry.title)}</h3><p>${escapeHtml(entry.description)}</p><div class="pack-meta"><span>${entry.cardCount} cards</span><span>${entry.chapterCount} chapters</span><span>${bytesLabel(entry.size)}</span></div><div class="pack-footer"><small>by ${escapeHtml(entry.author)}</small><button class="details-button" data-details="${escapeHtml(entry.id)}">Details</button><button class="button" data-download="${escapeHtml(entry.id)}">Download</button></div></div></article>`;
+    return `<article class="pack-card"><div class="pack-art"><span class="pack-icon">${escapeHtml(icon)}</span><span class="pack-version ${entry.local ? 'local-badge' : ''}">${entry.local ? 'MY PACK' : `VERSION ${entry.version}`}</span></div><div class="pack-body"><div class="pack-tags">${entry.tags.slice(0, 3).map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div><h3>${escapeHtml(entry.title)}</h3><p>${escapeHtml(entry.description)}</p><div class="pack-meta"><span>${entry.cardCount} cards</span><span>${bytesLabel(entry.size)}</span></div><div class="pack-footer"><small>by ${escapeHtml(entry.author)}</small><button class="details-button" data-details="${escapeHtml(entry.id)}">Details</button><button class="button" data-download="${escapeHtml(entry.id)}">Download</button></div></div></article>`;
   }).join('');
   if (entries.length === 0) grid.innerHTML = '<div class="empty-draft"><span>Q</span><p>No packs match this search. Try another topic or create your own below.</p></div>';
   document.querySelectorAll<HTMLButtonElement>('[data-details]').forEach((button) => button.addEventListener('click', () => {
@@ -151,7 +131,7 @@ async function downloadEntry(entry: CatalogEntry, button: HTMLButtonElement): Pr
 }
 
 function showDetails(entry: CatalogEntry): void {
-  $('#dialog-content').innerHTML = `<span class="dialog-icon">${escapeHtml(entry.document?.topic.icon ?? 'Q')}</span><p class="eyebrow">${entry.local ? 'SAVED IN THIS BROWSER' : 'QUIZREADY STUDY PACK'}</p><h2>${escapeHtml(entry.title)}</h2><p class="dialog-description">${escapeHtml(entry.description)}</p><div class="dialog-facts"><div><small>DRILLS</small><strong>${entry.cardCount} cards</strong></div><div><small>STUDY</small><strong>${entry.chapterCount} chapters</strong></div><div><small>VERSION</small><strong>${entry.version} · ${bytesLabel(entry.size)}</strong></div><div><small>LANGUAGE</small><strong>${escapeHtml(entry.language.toUpperCase())}</strong></div></div><p class="dialog-license">${escapeHtml(entry.license)} · ${escapeHtml(entry.author)}</p><button class="button" id="dialog-download">Download .quizpack</button>${entry.local ? '<button class="details-button" id="delete-local">Remove from My packs</button>' : ''}`;
+  $('#dialog-content').innerHTML = `<span class="dialog-icon">${escapeHtml(entry.document?.topic.icon ?? 'Q')}</span><p class="eyebrow">${entry.local ? 'SAVED IN THIS BROWSER' : 'QUIZREADY STUDY PACK'}</p><h2>${escapeHtml(entry.title)}</h2><p class="dialog-description">${escapeHtml(entry.description)}</p><div class="dialog-facts"><div><small>DRILLS</small><strong>${entry.cardCount} cards</strong></div><div><small>VERSION</small><strong>${entry.version} · ${bytesLabel(entry.size)}</strong></div><div><small>LANGUAGE</small><strong>${escapeHtml(entry.language.toUpperCase())}</strong></div></div><p class="dialog-license">${escapeHtml(entry.license)} · ${escapeHtml(entry.author)}</p><button class="button" id="dialog-download">Download .quizpack</button>${entry.local ? '<button class="details-button" id="delete-local">Remove from My packs</button>' : ''}`;
   $<HTMLButtonElement>('#dialog-download').addEventListener('click', (event) => void downloadEntry(entry, event.currentTarget as HTMLButtonElement));
   $('#delete-local')?.addEventListener('click', () => {
     localPacks = localPacks.filter((item) => item.id !== entry.id);
@@ -168,12 +148,11 @@ function persistLocal(): void {
 
 async function saveLocal(): Promise<void> {
   syncMetadata();
-  syncChapter();
   preparePack(draft);
   const text = `${JSON.stringify(draft, null, 2)}\n`;
   const entry: CatalogEntry = {
     ...draft.pack, url: '', size: new Blob([text]).size, sha256: await sha256(text),
-    cardCount: cardCount(draft), chapterCount: chapterCount(draft), local: true,
+    cardCount: cardCount(draft), local: true,
     document: JSON.parse(JSON.stringify(draft)) as StudyPack,
   };
   localPacks = localPacks.filter((item) => item.id !== entry.id);
@@ -226,8 +205,8 @@ async function loadCatalog(): Promise<void> {
   renderCatalog();
 }
 
-for (const selector of ['#meta-title', '#meta-author', '#meta-description', '#meta-language', '#meta-license', '#meta-tags', '#note-title', '#note-text']) {
-  $(selector).addEventListener('input', () => { syncMetadata(); syncChapter(); renderDraft(); });
+for (const selector of ['#meta-title', '#meta-author', '#meta-description', '#meta-language', '#meta-license', '#meta-tags']) {
+  $(selector).addEventListener('input', () => { syncMetadata(); renderDraft(); });
 }
 $('#add-card').addEventListener('click', () => {
   const q = $<HTMLInputElement>('#new-question').value.trim();
@@ -238,11 +217,12 @@ $('#add-card').addEventListener('click', () => {
   }
   const card: PackCard = {
     id: `${draft.pack.id}:card:${Date.now()}`, q, a,
+    explanation: $<HTMLInputElement>('#new-explanation').value.trim(),
     hint: $<HTMLInputElement>('#new-hint').value.trim(),
     accept: $<HTMLInputElement>('#new-accept').value.trim(),
   };
   draft.sets[0].cards.push(card);
-  for (const id of ['#new-question', '#new-answer', '#new-hint', '#new-accept']) $<HTMLInputElement>(id).value = '';
+  for (const id of ['#new-question', '#new-answer', '#new-hint', '#new-accept', '#new-explanation']) $<HTMLInputElement>(id).value = '';
   status($('#studio-status'), 'Card added.');
   renderDraft();
 });
@@ -272,8 +252,8 @@ $('#dropzone').addEventListener('drop', (event) => {
 });
 $('#download-pack').addEventListener('click', () => {
   try {
-    syncMetadata(); syncChapter(); downloadPack(draft); renderDraft(); fillMetadata();
-    status($('#studio-status'), 'Pack downloaded. Open it in QuizReady to install the study notes and drills.');
+    syncMetadata(); downloadPack(draft); renderDraft(); fillMetadata();
+    status($('#studio-status'), 'Pack downloaded. Open it in QuizReady to install the drill cards.');
   } catch (error) { status($('#studio-status'), error instanceof Error ? error.message : 'Could not export.', true); }
 });
 $('#save-pack').addEventListener('click', () => {

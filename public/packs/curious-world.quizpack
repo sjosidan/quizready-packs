@@ -4,9 +4,9 @@
   "pack": {
     "id": "curious-world",
     "title": "Curious World Starter",
-    "description": "A small original mix of geography, science, and everyday knowledge. Includes two short study chapters and eight drills.",
+    "description": "Eight drills on geography, science, and everyday knowledge.",
     "author": "QuizReady",
-    "version": 1,
+    "version": 2,
     "language": "en",
     "tags": [
       "starter",
@@ -15,7 +15,7 @@
     ],
     "license": "CC0-1.0",
     "minAppVersion": 1,
-    "updated": "2026-11-07T00:00:00Z"
+    "updated": "2026-12-10T15:51:36Z"
   },
   "topic": {
     "id": "pack-curious-world",
@@ -107,24 +107,6 @@
           "tags": [
             "geography"
           ]
-        }
-      ]
-    }
-  ],
-  "notes": [
-    {
-      "id": "curious-world:note:start",
-      "title": "Start curious",
-      "chapters": [
-        {
-          "id": "curious-world:chapter:learning",
-          "title": "Learn, then retrieve",
-          "text": "Read actively, then put the material away and try to retrieve the answer. Retrieval is the useful part of a drill: it shows you what you can recall without a prompt.\n\nDo not worry about perfect first attempts. A miss is a useful signal for what to practise next."
-        },
-        {
-          "id": "curious-world:chapter:connections",
-          "title": "Make connections",
-          "text": "Facts become easier to remember when they connect to something else. Picture Cairo on the Nile, or connect the rings of Saturn with an image you have seen.\n\nUse the study notes to build context and the drills to make the details stick."
         }
       ]
     }
