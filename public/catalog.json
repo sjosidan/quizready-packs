@@ -1,7 +1,7 @@
 {
   "kind": "quizready-pack-catalog",
   "formatVersion": 1,
-  "updated": "2026-12-10T16:52:03Z",
+  "updated": "2026-12-11T20:12:42Z",
   "packs": [
     {
       "id": "curious-world",
@@ -27,9 +27,9 @@
     {
       "id": "quizready-general",
       "title": "QuizReady General Knowledge Library",
-      "description": "Illustrated offline general knowledge with explanations on all 17,482 drill cards and 612 list quizzes.",
+      "description": "Illustrated offline general knowledge with explanations on all 17,482 drill cards, subject-specific artwork for all 60 Animal photos cards, and 612 list quizzes.",
       "author": "QuizReady",
-      "version": 18,
+      "version": 19,
       "language": "en",
       "tags": [
         "general-knowledge",
@@ -38,11 +38,11 @@
       ],
       "license": "All rights reserved",
       "minAppVersion": 1,
-      "updated": "2026-12-10T16:52:03Z",
-      "url": "https://github.com/sjosidan/quizready-packs/releases/download/content-v18/quizready-general-v18.quizpack",
+      "updated": "2026-12-11T20:12:42Z",
+      "url": "https://github.com/sjosidan/quizready-packs/releases/download/content-v19/quizready-general-v19.quizpack",
       "downloadMode": "direct",
-      "size": 657931932,
-      "sha256": "8d4f640ae16df0a413226eac6f686a3e4cee7080204ac0ebbc0c72fb5bc35e09",
+      "size": 666202847,
+      "sha256": "17f132ccb6558f40830ad8d707a502e344664efd835a707c46e40a3f7849c8d3",
       "cardCount": 17482,
       "chapterCount": 0
     }
